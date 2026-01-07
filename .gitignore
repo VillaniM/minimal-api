@@ -1,0 +1,58 @@
+# Criado por https://www.toptal.com/developers/gitignore/api/windows,dotnetcore,visualstudiocode
+# Edite em https://www.toptal.com/developers/gitignore?templates=windows,dotnetcore,visualstudiocode
+
+### DotnetCore ###
+# Pastas de compilação do .NET Core
+lixeira/
+obj/
+
+# Localizações comuns de módulos de nós
+/node_modules
+/wwwroot/node_modules
+
+### VisualStudioCode ###
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Histórico Local para Visual Studio Code
+.história/
+
+# Extensões do Visual Studio Code criadas
+*.vsix
+
+### Patch do Visual Studio Code ###
+# Ignorar todo o histórico local dos arquivos
+.história
+.ionídeo
+
+### Windows ###
+# Arquivos de cache de miniaturas do Windows
+Thumbs.db
+Thumbs.db:encriptável
+ehthumbs.db
+ehthumbs_vista.db
+
+# Arquivo de despejo
+*.stackdump
+
+# Arquivo de configuração da pasta
+[Dd]esktop.ini
+
+# Lixeira usada em compartilhamentos de arquivos
+$RECYCLE.BIN/
+
+# Arquivos do Windows Installer
+*.táxi
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Atalhos do Windows
+*.lnk
+
+# Fim de https://www.toptal.com/developers/gitignore/api/windows,dotnetcore,visualstudiocode

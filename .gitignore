@@ -18,6 +18,35 @@ obj/
 !.vscode/extensions.json
 !.vscode/*.code-snippets
 
+## Visual Studio 
+.vs/                  # Visual Studio cache files
+*.suo                 # Solution User Options file
+*.user                # User-specific files
+
+## Build Results
+[Dd]ebug/             # Debug folder
+[Rr]elease/           # Release folder
+[Bb]in/               # Binaries folder
+[Oo]bj/               # Object files folder
+
+## Project Files
+*.opensdf             # SQL Server Compact Edition Design File
+*.sdf                 # SQL Server Compact Edition Database File
+*.cache               # Temporary cache files
+*.csproj.user         # Project User Options file
+*.vbproj.user         # Visual Basic Project User Options file
+
+## NuGet
+*.nupkg               # NuGet package files
+# NuGet packages directory (uncomment if you want to ignore the packages folder)
+# packages/
+
+## Azure
+csx/                  # Azure Cloud Service build output
+*.build.csdef         # Azure Cloud Service Definition files
+ecf/                  # Azure Emulator cache
+rcf/                  # Azure Emulator cache
+
 # Histórico Local para Visual Studio Code
 .história/
 

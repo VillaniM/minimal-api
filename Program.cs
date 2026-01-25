@@ -5,6 +5,8 @@ using System.Text;
 using Dominio.Servicos;
 using Infraestrutura.Db;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -109,7 +111,9 @@ string GerarTokenJwt(Administrador administrador)
     var claims = new List<Claim>
     {
         new Claim("Email", administrador.Email),
-        new Claim("Perfil", administrador.Perfil)
+        new Claim("Perfil", administrador.Perfil),
+        new Claim(ClaimTypes.Role, administrador.Perfil)
+
     };
 
     var token = new JwtSecurityToken(
@@ -177,7 +181,9 @@ app.MapPost("/administradores", ([FromBody] AdministradorDTO administradorDTO, I
         Email = administrador.Email,
         Perfil = administrador.Perfil
     });
-}).RequireAuthorization().WithTags("Administradores");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm"})
+.WithTags("Administradores");
 
 app.MapGet("/administradores", ([FromQuery] int? pagina, IAdministradorServico administradorServico) =>
 {
@@ -208,7 +214,9 @@ app.MapGet("/administradores/{id}", ([FromRoute] int? id, IAdministradorServico 
         Email = administrador.Email,
         Perfil = administrador.Perfil
     });
-}).RequireAuthorization().WithTags("Administradores");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm"})
+.WithTags("Administradores");
 
 #endregion
 
@@ -258,13 +266,17 @@ app.MapPost("/veiculos", ([FromBody] VeiculoDTO veiculoDTO, IVeiculoServico veic
     veiculoServico.Incluir(veiculo);
     return Results.Created($"/veiculo/{veiculo.Id}", veiculo);
 
-}).RequireAuthorization().WithTags("Veiculos");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm,Usuario"})
+.WithTags("Veiculos");
 
 app.MapGet("/veiculos", ([FromQuery] int? pagina, IVeiculoServico veiculoServico) =>
 {
     var veiculos = veiculoServico.Todos(pagina);
     return Results.Ok(veiculos);
-}).WithTags("Veiculos");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm,Usuario"})
+.WithTags("Veiculos");
 
 app.MapGet("/veiculos/{id}", ([FromRoute] int? id, IVeiculoServico veiculoServico) =>
 {
@@ -274,7 +286,9 @@ app.MapGet("/veiculos/{id}", ([FromRoute] int? id, IVeiculoServico veiculoServic
         return Results.NotFound();
     }
     return Results.Ok(veiculo);
-}).WithTags("Veiculos");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm,Usuario"})
+.WithTags("Veiculos");
 
 app.MapPut("/veiculos/{id}", ([FromRoute] int? id, VeiculoDTO veiculoDTO, IVeiculoServico veiculoServico) =>
 {
@@ -298,7 +312,9 @@ app.MapPut("/veiculos/{id}", ([FromRoute] int? id, VeiculoDTO veiculoDTO, IVeicu
     veiculoServico.Atualizar(id ?? 0, veiculo);
     
     return Results.Ok(veiculo);
-}).RequireAuthorization().WithTags("Veiculos");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm"})
+.WithTags("Veiculos");
 
 app.MapDelete("/veiculos/{id}", ([FromRoute] int? id, IVeiculoServico veiculoServico) =>
 {
@@ -311,7 +327,9 @@ app.MapDelete("/veiculos/{id}", ([FromRoute] int? id, IVeiculoServico veiculoSer
     veiculoServico.Apagar(veiculo);
     
     return Results.NoContent();
-}).RequireAuthorization().WithTags("Veiculos");
+}).RequireAuthorization()
+.RequireAuthorization(new AuthorizeAttribute{ Roles = "Adm"})
+.WithTags("Veiculos");
 #endregion
 
 #region App
